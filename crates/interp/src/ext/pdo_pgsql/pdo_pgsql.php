@@ -1,0 +1,44 @@
+<?php
+// The class of the PostgreSQL driver. The methods are implemented in Rust.
+
+namespace Pdo;
+
+class Pgsql extends \PDO
+{
+    public const int ATTR_DISABLE_PREPARES = 1000;
+    public const int ATTR_RESULT_MEMORY_SIZE = 1001;
+    public const int ATTR_CHUNK_SIZE = 1002;
+
+    #[\Deprecated(since: "8.5", message: "as it has no effect")]
+    public const int TRANSACTION_IDLE = 0;
+    #[\Deprecated(since: "8.5", message: "as it has no effect")]
+    public const int TRANSACTION_ACTIVE = 1;
+    #[\Deprecated(since: "8.5", message: "as it has no effect")]
+    public const int TRANSACTION_INTRANS = 2;
+    #[\Deprecated(since: "8.5", message: "as it has no effect")]
+    public const int TRANSACTION_INERROR = 3;
+    #[\Deprecated(since: "8.5", message: "as it has no effect")]
+    public const int TRANSACTION_UNKNOWN = 4;
+
+    public function escapeIdentifier(string $input): string {}
+
+    public function copyFromArray(string $tableName, array $rows, string $separator = "\t", string $nullAs = "\\\\N", ?string $fields = null): bool {}
+
+    public function copyFromFile(string $tableName, string $filename, string $separator = "\t", string $nullAs = "\\\\N", ?string $fields = null): bool {}
+
+    public function copyToArray(string $tableName, string $separator = "\t", string $nullAs = "\\\\N", ?string $fields = null): array|false {}
+
+    public function copyToFile(string $tableName, string $filename, string $separator = "\t", string $nullAs = "\\\\N", ?string $fields = null): bool {}
+
+    public function lobCreate(): string|false {}
+
+    public function lobOpen(string $oid, string $mode = "rb") {}
+
+    public function lobUnlink(string $oid): bool {}
+
+    public function getNotify(int $fetchMode = \PDO::FETCH_DEFAULT, int $timeoutMilliseconds = 0): array|false {}
+
+    public function getPid(): int {}
+
+    public function setNoticeCallback(?callable $callback): void {}
+}

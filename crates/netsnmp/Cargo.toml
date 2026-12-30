@@ -1,0 +1,14 @@
+[package]
+name = "blitz-netsnmp"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Safe faces for net-snmp (BSD licence), loaded as the program runs.
+[dependencies]
+libc = "0.2"
+blitz-library = { path = "../library" }
+
+# No inherited lints: a binding needs `unsafe`, which the workspace forbids.
+[lints]

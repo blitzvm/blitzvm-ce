@@ -1,0 +1,60 @@
+function {main}: 5 temporaries
+  constant 0 = array
+  constant 1 = "none"
+  constant 2 = 1
+  name 0 = total
+  name 1 = PHP_EOL
+  0000 L12   InitFunction { name: 0 }
+  0001 L12   LoadConstant { dst: T1, constant: 0 }
+  0002 L12   SendValue { value: T1, name: None }
+  0003 L12   Call { dst: Some(T2) }
+  0004 L12   Copy { dst: T0, source: T2 }
+  0005 L12   JumpIfTrueKeep { value: T0, to: 8 }
+  0006 L12   LoadConstant { dst: T3, constant: 1 }
+  0007 L12   Copy { dst: T0, source: T3 }
+  0008 L12   Echo { value: T0 }
+  0009 L12   FetchConstant { dst: T4, name: 1 }
+  0010 L12   Echo { value: T4 }
+  0011 L12   LoadConstant { dst: T0, constant: 2 }
+  0012 L12   Return { value: T0 }
+
+function total: 9 temporaries
+  V0 = $values
+  V1 = $limit
+  V2 = $sum
+  V3 = $i
+  constant 0 = 10
+  constant 1 = 0
+  constant 2 = 0
+  constant 3 = 0
+  constant 4 = 3
+  constant 5 = true
+  constant 6 = false
+  constant 7 = null
+  0000 L2    JumpIfPassed { parameter: 1, to: 3 }
+  0001 L2    LoadConstant { dst: T0, constant: 0 }
+  0002 L2    SetDefault { parameter: 1, value: T0 }
+  0003 L3    LoadConstant { dst: T1, constant: 1 }
+  0004 L3    Assign { target: V2, value: T1, dst: None }
+  0005 L4    LoadConstant { dst: T1, constant: 2 }
+  0006 L4    Assign { target: V3, value: T1, dst: None }
+  0007 L4    Less { dst: T1, left: V3, right: V1 }
+  0008 L4    JumpIfFalse { condition: T1, to: 24 }
+  0009 L5    FetchElement { dst: T2, base: V0, key: V3 }
+  0010 L5    LoadConstant { dst: T3, constant: 3 }
+  0011 L5    Less { dst: T4, left: T3, right: T2 }
+  0012 L5    JumpIfFalse { condition: T4, to: 18 }
+  0013 L5    LoadConstant { dst: T5, constant: 4 }
+  0014 L5    NotEqual { dst: T6, left: V3, right: T5 }
+  0015 L5    JumpIfFalse { condition: T6, to: 18 }
+  0016 L5    LoadConstant { dst: T7, constant: 5 }
+  0017 L5    Jump { to: 19 }
+  0018 L5    LoadConstant { dst: T7, constant: 6 }
+  0019 L5    JumpIfFalse { condition: T7, to: 22 }
+  0020 L6    FetchElement { dst: T8, base: V0, key: V3 }
+  0021 L6    CompoundAssign { operator: Add, target: V2, value: T8, dst: None }
+  0022 L4    PreIncrement { target: V3, dst: None }
+  0023 L8    Jump { to: 7 }
+  0024 L9    Return { value: V2 }
+  0025 L10   LoadConstant { dst: T1, constant: 7 }
+  0026 L10   ReturnNone { value: T1 }

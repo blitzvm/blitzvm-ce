@@ -1,0 +1,23 @@
+[package]
+name = "blitz-server"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Runs the scripts.
+blitz-interp = { path = "../interp", default-features = false }
+# Keeps the descriptor a worker is handed from what its scripts run.
+blitz-posix = { path = "../posix" }
+# PHP's values: what a router script returns.
+blitz-runtime = { path = "../runtime" }
+# Reads the request line and the header lines of HTTP/1.1.
+httparse = "1"
+# The local time in log lines, the date in response headers.
+jiff = "0.2"
+# Waits for a connection without blocking in accept.
+rustix = { version = "1", features = ["event"] }
+
+[lints]
+workspace = true

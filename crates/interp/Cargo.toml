@@ -1,0 +1,174 @@
+[package]
+name = "blitz-interp"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["ffi", "bcmath", "dba", "calendar", "gmp", "curl", "enchant", "exif", "ftp", "gettext", "ldap", "bz2", "mbregex", "snmp", "odbc", "pdo_odbc", "pdo_dblib", "pdo_firebird", "pdo_pgsql", "pgsql", "readline", "shmop", "sysvmsg", "sysvsem", "sysvshm", "soap", "sockets", "fileinfo", "gd", "intl", "pcntl", "posix", "sodium", "sqlite3", "tidy", "uri", "xmlreader", "xsl", "zip", "zlib"]
+# Each leaves one extension in or out.
+bcmath = ["dep:num-bigint"]
+calendar = []
+ffi = ["dep:blitz-ffi"]
+gmp = ["dep:num-bigint"]
+curl = ["dep:blitz-curl"]
+fileinfo = []
+gd = ["dep:blitz-gd"]
+intl = ["dep:blitz-intl"]
+pcntl = ["dep:blitz-pcntl"]
+posix = []
+gettext = ["dep:blitz-gettext"]
+ldap = ["dep:blitz-ldap"]
+bz2 = ["dep:bzip2"]
+shmop = ["dep:blitz-sysvipc"]
+ftp = []
+# Part of mbstring; needs a C compiler to build Oniguruma.
+mbregex = ["dep:blitz-onig"]
+# Loads Firebird's client library at run time; missing where there is none.
+pdo_firebird = ["dep:blitz-firebird"]
+pdo_dblib = ["dep:blitz-dblib"]
+pdo_pgsql = ["dep:blitz-pq"]
+readline = ["dep:blitz-edit"]
+pgsql = ["dep:blitz-pq"]
+odbc = ["dep:blitz-odbc"]
+pdo_odbc = ["dep:blitz-odbc"]
+snmp = ["dep:blitz-netsnmp"]
+soap = []
+sysvmsg = ["dep:blitz-sysvipc"]
+sysvsem = ["dep:blitz-sysvipc"]
+sysvshm = ["dep:blitz-sysvipc"]
+exif = []
+dba = []
+enchant = ["dep:blitz-enchant"]
+sockets = ["dep:blitz-sockets"]
+sodium = ["dep:blitz-sodium"]
+zip = ["dep:aes", "dep:hmac", "dep:pbkdf2"]
+sqlite3 = []
+tidy = ["dep:blitz-tidy"]
+uri = ["dep:blitz-uri"]
+xmlreader = []
+xsl = ["blitz-libxml/xslt"]
+zlib = ["dep:blitz-zlib"]
+# For running PHP's tests; not part of an ordinary build.
+zend_test = []
+
+[dependencies]
+# Counts what is allocated, for `memory_get_usage`.
+blitz-memory = { path = "../memory" }
+# libffi and dlopen, for the ffi extension.
+blitz-ffi = { path = "../ffi", optional = true }
+# net-snmp, loaded as the program runs, for the snmp extension.
+blitz-netsnmp = { path = "../netsnmp", optional = true }
+# libenchant-2, opened as the program runs, for the enchant extension.
+blitz-enchant = { path = "../enchant", optional = true }
+# libcurl, for the curl extension.
+blitz-curl = { path = "../curl", optional = true }
+# The Firebird client library, for pdo_firebird.
+blitz-firebird = { path = "../firebird", optional = true }
+# libgd, for the gd extension.
+blitz-gd = { path = "../gd", optional = true }
+# ICU, for the intl extension.
+blitz-intl = { path = "../intl", optional = true }
+# The C library's socket calls, for the sockets extension.
+blitz-sockets = { path = "../sockets", optional = true }
+# The C library's process control and signals, for the pcntl extension.
+blitz-pcntl = { path = "../pcntl", optional = true }
+# The C library's POSIX calls, for the posix extension.
+blitz-posix = { path = "../posix" }
+# The C library's message catalogues, for the gettext extension.
+blitz-gettext = { path = "../gettext", optional = true }
+# Oniguruma, for mbstring's regular expressions.
+blitz-onig = { path = "../onig", optional = true }
+# libldap, loaded at run time, for the ldap extension.
+blitz-ldap = { path = "../ldap", optional = true }
+# Line editing by libedit, for the readline extension.
+blitz-edit = { path = "../edit", optional = true }
+# FreeTDS's DB-Library, loaded at run time, for pdo_dblib.
+blitz-dblib = { path = "../dblib", optional = true }
+# unixODBC, loaded at run time, for odbc and pdo_odbc.
+blitz-odbc = { path = "../odbc", optional = true }
+# The client library of PostgreSQL, for pdo_pgsql and pgsql.
+blitz-pq = { path = "../pq", optional = true }
+# libbzip2's compression rewritten in Rust, for the bz2 extension (MIT or
+# Apache-2.0; the library it uses has the bzip2 licence).
+bzip2 = { version = "0.6", optional = true }
+# The kernel's System V calls, for the shmop and sysv* extensions.
+blitz-sysvipc = { path = "../sysvipc", optional = true }
+# libtidy, for the tidy extension.
+blitz-tidy = { path = "../tidy", optional = true }
+# libsodium, for the sodium extension.
+blitz-sodium = { path = "../sodium", optional = true }
+# uriparser and lexbor, for the uri extension.
+blitz-uri = { path = "../uri", optional = true }
+# zlib, for the zlib extension.
+blitz-zlib = { path = "../zlib", optional = true }
+# Whole numbers of any length, for the bcmath and gmp extensions.
+num-bigint = { version = "0.4", optional = true }
+# The password_hash() algorithms.
+argon2 = "0.5"
+bcrypt = "0.17"
+# The DES schemes of crypt(), and the cipher behind its bcrypt variants.
+blowfish = { version = "0.9", features = ["bcrypt"] }
+pwhash = "1"
+# Compiles the scripts that are run.
+blitz-compiler = { path = "../compiler" }
+# The C library's iconv, for the iconv extension.
+blitz-iconv = { path = "../iconv" }
+# libxml2, for the libxml, dom and xmlwriter extensions.
+blitz-libxml = { path = "../libxml" }
+# OpenSSL, for the openssl extension and https:// streams.
+blitz-openssl = { path = "../openssl" }
+# PCRE2, for the preg_* functions.
+blitz-pcre2 = { path = "../pcre2" }
+# PHP's values.
+blitz-runtime = { path = "../runtime" }
+# SQLite, for pdo_sqlite.
+blitz-sqlite = { path = "../sqlite" }
+# The parser, for eval and included files.
+blitz-syntax = { path = "../syntax" }
+# Deflate in phar archives, by zlib itself so compressed bytes are PHP's.
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+# The stacks that generators and fibers suspend.
+generator = "0.8"
+# The character encodings of the web, for Dom\HTMLDocument (MIT or Apache-2.0).
+encoding_rs = "0.8"
+# The HTML5 parsing rules, for Dom\HTMLDocument (MIT or Apache-2.0).
+html5ever = "0.40"
+# The ordered table under PHP arrays.
+indexmap = "2"
+# Math functions the standard library lacks (gamma, expm1 and the like).
+libm = "0.2"
+# Time zone rules (ext/date), read from the system's database; the bundled
+# data answers for the old names a system may leave out.
+jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+# The date and time text patterns: longest match over many at once, as the
+# scanner generator that PHP's library uses, which PCRE2 cannot do.
+regex-automata = "0.4"
+# Random bytes from the operating system (random_bytes, uniqid).
+getrandom = "0.3"
+# Signals for proc_terminate, umask, and the sockets and poll of socket
+# streams and stream_select.
+rustix = { version = "1", features = ["event", "fs", "net", "process", "pty", "thread", "time"] }
+# Gives a child process descriptors above 2 without unsafe code of our own.
+command-fds = "0.3"
+# getnameinfo for gethostbyaddr, without unsafe code of our own.
+dns-lookup = "3"
+# The AES encryption of zip entries: the cipher, its HMAC and its key.
+aes = { version = "0.8", optional = true }
+hmac = { version = "0.12", optional = true }
+pbkdf2 = { version = "0.12", optional = true }
+# The algorithms of hash(), one crate each.
+gost94 = "0.10"
+md-5 = "0.10"
+md2 = "0.10"
+md4 = "0.10"
+ripemd = "0.1"
+sha1 = "0.10"
+sha2 = "0.10"
+sha3 = "0.10"
+whirlpool = "0.10"
+xxhash-rust = { version = "0.8", features = ["xxh32", "xxh64", "xxh3"] }
+
+[lints]
+workspace = true

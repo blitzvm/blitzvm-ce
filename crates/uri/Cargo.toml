@@ -1,0 +1,17 @@
+[package]
+name = "blitz-uri"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# uriparser and lexbor's URL parser, compiled from the copies in vendor/ (those
+# php-src bundles), with a safe face for both.
+[dependencies]
+
+[build-dependencies]
+# Compiles the C sources in vendor/ (MIT or Apache-2.0).
+cc = "1"
+
+# No inherited lints: a binding needs `unsafe`, which the workspace forbids.
+[lints]

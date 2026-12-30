@@ -1,0 +1,15 @@
+[package]
+name = "blitz-pq"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# dlsym, for what only libpq 17 has.
+blitz-library = { path = "../library" }
+# For the FILE that PQtrace writes to.
+libc = "0.2"
+
+# No inherited lints: a binding needs `unsafe`, which the workspace forbids.
+[lints]

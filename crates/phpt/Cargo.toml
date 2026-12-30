@@ -1,0 +1,15 @@
+[package]
+name = "blitz-phpt"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# run-tests.php matches expected output with PCRE, so the runner does too.
+pcre2 = "0.2"
+# The compressed request bodies of GZIP_POST and DEFLATE_POST.
+flate2 = { version = "1", default-features = false, features = ["zlib"] }
+
+[lints]
+workspace = true

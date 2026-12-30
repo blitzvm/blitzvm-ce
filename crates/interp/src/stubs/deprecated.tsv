@@ -1,0 +1,99 @@
+curl_close	8.5	as it has no effect since PHP 8.0
+curl_share_close	8.5	as it has no effect since PHP 8.0
+strftime	8.1	use IntlDateFormatter::format() instead
+gmstrftime	8.1	use IntlDateFormatter::format() instead
+date_sunrise	8.1	use date_sun_info() instead
+date_sunset	8.1	use date_sun_info() instead
+enchant_broker_free	8.0	as EnchantBroker objects are freed automatically
+enchant_broker_set_dict_path	8.0	
+enchant_broker_get_dict_path	8.0	
+enchant_broker_free_dict	8.0	as EnchantDictionary objects are freed automatically
+enchant_dict_add_to_personal	8.0	use enchant_dict_add() instead
+enchant_dict_is_in_session	8.0	use enchant_dict_is_added() instead
+finfo_close	8.5	as finfo objects are freed automatically
+imagedestroy	8.5	as it has no effect since PHP 8.0
+mhash_get_block_size	8.1	
+mhash_get_hash_name	8.1	
+mhash_keygen_s2k	8.1	
+mhash_count	8.1	
+mhash	8.1	
+intlcal_set	8.4	use IntlCalendar::set(), IntlCalendar::setDate(), or IntlCalendar::setDateTime() instead
+intlgregcal_create_instance	8.4	use IntlGregorianCalendar::__construct(), IntlGregorianCalendar::createFromDate(), or IntlGregorianCalendar::createFromDateTime() instead
+libxml_disable_entity_loader	8.0	as external entity loading is disabled by default
+mb_regex_encoding	8.6	because the underlying library is no longer maintained
+mb_ereg	8.6	because the underlying library is no longer maintained
+mb_eregi	8.6	because the underlying library is no longer maintained
+mb_ereg_replace	8.6	because the underlying library is no longer maintained
+mb_eregi_replace	8.6	because the underlying library is no longer maintained
+mb_ereg_replace_callback	8.6	because the underlying library is no longer maintained
+mb_split	8.6	because the underlying library is no longer maintained
+mb_ereg_match	8.6	because the underlying library is no longer maintained
+mb_ereg_search	8.6	because the underlying library is no longer maintained
+mb_ereg_search_pos	8.6	because the underlying library is no longer maintained
+mb_ereg_search_regs	8.6	because the underlying library is no longer maintained
+mb_ereg_search_init	8.6	because the underlying library is no longer maintained
+mb_ereg_search_getregs	8.6	because the underlying library is no longer maintained
+mb_ereg_search_getpos	8.6	because the underlying library is no longer maintained
+mb_ereg_search_setpos	8.6	because the underlying library is no longer maintained
+mb_regex_set_options	8.6	because the underlying library is no longer maintained
+mysqli_execute	8.5	use mysqli_stmt_execute() instead
+mysqli_get_charset	8.6	did you mean mysqli_character_set_name()?
+mysqli_kill	8.4	use KILL CONNECTION/QUERY SQL statement instead
+mysqli_ping	8.4	because the reconnect feature has been removed in PHP 8.2 and this function is now redundant
+mysqli_stmt_init	8.6	use mysqli_prepare() instead
+mysqli_refresh	8.4	use FLUSH SQL statement instead
+odbc_result_all	8.1	
+openssl_x509_free	8.0	as OpenSSLCertificate objects are freed automatically
+openssl_pkey_free	8.0	as OpenSSLAsymmetricKey objects are freed automatically
+openssl_free_key	8.0	as OpenSSLAsymmetricKey objects are freed automatically
+pg_errormessage	8.0	use pg_last_error() instead
+pg_numrows	8.0	use pg_num_rows() instead
+pg_numfields	8.0	use pg_num_fields() instead
+pg_cmdtuples	8.0	use pg_affected_rows() instead
+pg_fieldname	8.0	use pg_field_name() instead
+pg_fieldsize	8.0	use pg_field_size() instead
+pg_fieldtype	8.0	use pg_field_type() instead
+pg_fieldnum	8.0	use pg_field_num() instead
+pg_result	8.0	use pg_fetch_result() instead
+pg_fieldprtlen	8.0	use pg_field_prtlen() instead
+pg_fieldisnull	8.0	use pg_field_is_null() instead
+pg_freeresult	8.0	use pg_free_result() instead
+pg_getlastoid	8.0	use pg_last_oid() instead
+pg_locreate	8.0	use pg_lo_create() instead
+pg_lounlink	8.0	use pg_lo_unlink() instead
+pg_loopen	8.0	use pg_lo_open() instead
+pg_loclose	8.0	use pg_lo_close() instead
+pg_loread	8.0	use pg_lo_read() instead
+pg_lowrite	8.0	use pg_lo_write() instead
+pg_loreadall	8.0	use pg_lo_read_all() instead
+pg_loimport	8.0	use pg_lo_import() instead
+pg_loexport	8.0	use pg_lo_export() instead
+pg_setclientencoding	8.0	use pg_set_client_encoding() instead
+pg_clientencoding	8.0	use pg_client_encoding() instead
+lcg_value	8.4	use \Random\Randomizer::getFloat() instead
+shmop_close	8.0	as Shmop objects are freed automatically
+spl_classes	8.6	use ReflectionExtension::getClassNames() instead
+spl_object_hash	8.6	consider using spl_object_id() instead
+strptime	8.2	use date_parse_from_format() (for locale-independent parsing), or IntlDateFormatter::parse() (for locale-dependent parsing) instead
+metaphone	8.6	use a userland phonetic matching library instead
+assert_options	8.3	
+strcoll	8.6	use Collator::compare() instead
+utf8_encode	8.2	visit the php.net documentation for various alternatives
+utf8_decode	8.2	visit the php.net documentation for various alternatives
+socket_set_timeout	8.5	use stream_set_timeout() instead
+doubleval	8.6	use floatval() instead
+is_integer	8.6	use is_int() instead
+is_long	8.6	use is_int() instead
+is_double	8.6	use is_float() instead
+xml_set_object	8.4	provide a proper method callable to xml_set_*_handler() functions
+xml_parser_free	8.5	as it has no effect since PHP 8.0
+zip_open	8.0	use ZipArchive::open() instead
+zip_close	8.0	use ZipArchive::close() instead
+zip_read	8.0	use ZipArchive::statIndex() instead
+zip_entry_open	8.0	
+zip_entry_close	8.0	
+zip_entry_read	8.0	use ZipArchive::getFromIndex() instead
+zip_entry_name	8.0	use ZipArchive::statIndex() instead
+zip_entry_compressedsize	8.0	use ZipArchive::statIndex() instead
+zip_entry_filesize	8.0	use ZipArchive::statIndex() instead
+zip_entry_compressionmethod	8.0	use ZipArchive::statIndex() instead

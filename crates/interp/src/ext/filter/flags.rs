@@ -1,0 +1,29 @@
+//! The `FILTER_FLAG_*` bits. Some share a value: each filter reads its own.
+
+pub const ALLOW_OCTAL: i64 = 1;
+pub const ALLOW_HEX: i64 = 2;
+pub const STRIP_LOW: i64 = 4;
+pub const STRIP_HIGH: i64 = 8;
+pub const ENCODE_LOW: i64 = 16;
+pub const ENCODE_HIGH: i64 = 32;
+pub const ENCODE_AMP: i64 = 64;
+pub const NO_ENCODE_QUOTES: i64 = 128;
+pub const EMPTY_STRING_NULL: i64 = 256;
+pub const STRIP_BACKTICK: i64 = 512;
+pub const ALLOW_FRACTION: i64 = 4096;
+pub const ALLOW_THOUSAND: i64 = 8192;
+pub const ALLOW_SCIENTIFIC: i64 = 16384;
+pub const PATH_REQUIRED: i64 = 262144;
+pub const QUERY_REQUIRED: i64 = 524288;
+pub const HOSTNAME: i64 = 1048576;
+pub const EMAIL_UNICODE: i64 = 1048576;
+pub const IPV4: i64 = 1048576;
+pub const IPV6: i64 = 2097152;
+pub const NO_RES_RANGE: i64 = 4194304;
+pub const NO_PRIV_RANGE: i64 = 8388608;
+pub const REQUIRE_ARRAY: i64 = 16777216;
+pub const REQUIRE_SCALAR: i64 = 33554432;
+pub const FORCE_ARRAY: i64 = 67108864;
+pub const NULL_ON_FAILURE: i64 = 134217728;
+pub const THROW_ON_FAILURE: i64 = 268435456;
+pub const GLOBAL_RANGE: i64 = 536870912;

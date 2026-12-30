@@ -1,0 +1,4 @@
+[env]
+# Where the built OpenSSL looks for openssl.cnf and the system's certificates,
+# as the system's own build does.
+OPENSSL_CONFIG_DIR = "/usr/lib/ssl"

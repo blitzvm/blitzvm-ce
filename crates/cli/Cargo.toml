@@ -1,0 +1,72 @@
+[package]
+name = "blitz-cli"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "blitz-core"
+path = "src/main.rs"
+
+[features]
+# `--cgi`, the CGI mode that PHP's tests of web requests need. Off by default:
+# it is not for serving a site.
+cgi = []
+default = ["ffi", "bcmath", "dba", "calendar", "gmp", "curl", "enchant", "exif", "ftp", "gettext", "ldap", "bz2", "mbregex", "snmp", "odbc", "pdo_odbc", "pdo_dblib", "pdo_firebird", "pdo_pgsql", "pgsql", "readline", "shmop", "sysvmsg", "sysvsem", "sysvshm", "soap", "sockets", "fileinfo", "gd", "intl", "pcntl", "posix", "sodium", "sqlite3", "tidy", "uri", "xmlreader", "xsl", "zip", "zlib"]
+bcmath = ["blitz-interp/bcmath"]
+calendar = ["blitz-interp/calendar"]
+ffi = ["blitz-interp/ffi"]
+gmp = ["blitz-interp/gmp"]
+curl = ["blitz-interp/curl"]
+fileinfo = ["blitz-interp/fileinfo"]
+gd = ["blitz-interp/gd"]
+intl = ["blitz-interp/intl"]
+sodium = ["blitz-interp/sodium"]
+zip = ["blitz-interp/zip"]
+sqlite3 = ["blitz-interp/sqlite3"]
+zlib = ["blitz-interp/zlib"]
+pcntl = ["blitz-interp/pcntl"]
+posix = ["blitz-interp/posix"]
+gettext = ["blitz-interp/gettext"]
+ldap = ["blitz-interp/ldap"]
+bz2 = ["blitz-interp/bz2"]
+shmop = ["blitz-interp/shmop"]
+ftp = ["blitz-interp/ftp"]
+xsl = ["blitz-interp/xsl"]
+mbregex = ["blitz-interp/mbregex"]
+pdo_firebird = ["blitz-interp/pdo_firebird"]
+pdo_dblib = ["blitz-interp/pdo_dblib"]
+pdo_pgsql = ["blitz-interp/pdo_pgsql"]
+pgsql = ["blitz-interp/pgsql"]
+odbc = ["blitz-interp/odbc"]
+pdo_odbc = ["blitz-interp/pdo_odbc"]
+readline = ["blitz-interp/readline"]
+snmp = ["blitz-interp/snmp"]
+soap = ["blitz-interp/soap"]
+sysvmsg = ["blitz-interp/sysvmsg"]
+sysvsem = ["blitz-interp/sysvsem"]
+sysvshm = ["blitz-interp/sysvshm"]
+exif = ["blitz-interp/exif"]
+dba = ["blitz-interp/dba"]
+enchant = ["blitz-interp/enchant"]
+sockets = ["blitz-interp/sockets"]
+xmlreader = ["blitz-interp/xmlreader"]
+uri = ["blitz-interp/uri"]
+zend_test = ["blitz-interp/zend_test"]
+tidy = ["blitz-interp/tidy"]
+
+[dependencies]
+# What the program runs a script with: parser, compiler and interpreter.
+blitz-compiler = { path = "../compiler" }
+blitz-interp = { path = "../interp", default-features = false }
+# The allocator that counts.
+blitz-memory = { path = "../memory" }
+# The values of the functions the options call.
+blitz-runtime = { path = "../runtime" }
+# `serve`, and the request of `--cgi`.
+blitz-server = { path = "../server" }
+blitz-syntax = { path = "../syntax" }
+
+[lints]
+workspace = true

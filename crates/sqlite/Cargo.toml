@@ -1,0 +1,15 @@
+[package]
+name = "blitz-sqlite"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The SQLite C library (public domain), built from the source the crate ships so
+# that no development package is needed. Column metadata and extension loading
+# are what pdo_sqlite asks of it.
+libsqlite3-sys = { version = "0.30", features = ["bundled"] }
+
+# No inherited lints: a binding needs `unsafe`, which the workspace forbids.
+[lints]

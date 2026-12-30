@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+publish = false
+
+# The tests run a debug build; this keeps its stack frames and run time usable.
+[profile.dev]
+opt-level = 1
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

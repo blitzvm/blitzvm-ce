@@ -1,0 +1,14 @@
+[package]
+name = "blitz-compiler"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# The values in compiled code, and the parsed source it is compiled from.
+blitz-runtime = { path = "../runtime" }
+blitz-syntax = { path = "../syntax" }
+
+[lints]
+workspace = true

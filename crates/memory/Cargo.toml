@@ -1,0 +1,12 @@
+[package]
+name = "blitz-memory"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# A global allocator that counts, for `memory_get_usage`.
+[dependencies]
+
+# No inherited lints: an allocator needs `unsafe`, which the workspace forbids.
+[lints]

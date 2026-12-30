@@ -1,0 +1,18 @@
+[package]
+name = "blitz-openssl"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Safe interface to OpenSSL, the library PHP's openssl extension and TLS
+# streams use. "vendored" builds it from source, so no system headers are needed.
+openssl = { version = "0.10", features = ["vendored"] }
+# The same library's C functions that `openssl` has no interface for.
+openssl-sys = "0.9"
+# The pointer types of `openssl`, to pass its objects to those functions.
+foreign-types = "0.3"
+
+# No inherited lints: a binding needs `unsafe`, which the workspace forbids.
+[lints]
